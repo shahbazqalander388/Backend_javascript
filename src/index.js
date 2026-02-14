@@ -1,0 +1,51 @@
+
+import express from "express";
+const app=express();
+import dotenv from "dotenv";
+import connectDb from "./db/index.js";
+
+dotenv.config({path:'./env'})
+
+
+connectDb()
+.then(()=>{
+    app.listen(process.env.PORT,()=>{
+        console.log(`server run on ${process.env.PORT} `);
+        
+    })
+}).catch((err)=>{
+    console.log("Mongo db connection failed",err);
+    
+})
+
+// import mongoose from "mongoose";
+// import { Db_name } from "./constants.js";
+// import express from "express";
+// import dotenv from "dotenv";
+
+// dotenv.config({ path: "./env" });
+
+// const app = express();
+
+// (async () => {
+//   try {
+//     await mongoose.connect(
+//       `${process.env.MONGODB_URI}/${Db_name}`
+//     );
+
+//     app.on("error", (error) => {
+//       console.log("App not talking with database");
+//       throw error;
+//     });
+
+//     app.listen(process.env.PORT, () => {
+//       console.log(`App is listening on port ${process.env.PORT}`);
+//     });
+
+//   } catch (error) {
+//     console.error("ERROR:", error);
+//     throw error;
+//   }
+// });
+
+    
